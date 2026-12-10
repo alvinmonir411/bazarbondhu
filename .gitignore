@@ -1,4 +1,6 @@
 node_modules/
+.next/
+out/
 build/
 dist/
 coverage/
@@ -8,3 +10,4 @@ coverage/
 !.env.example
 .aistudio/
 data/
+next-env.d.ts

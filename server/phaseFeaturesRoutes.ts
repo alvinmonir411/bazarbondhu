@@ -19,7 +19,7 @@ import {
   type RecurringFrequency,
   type RecurringOrderPlan,
   type SmartSuggestionItem,
-} from '../src/shared/types.js';
+} from '../src/shared/types';
 import {
   extractBearerToken,
   hashPassword,
@@ -29,9 +29,9 @@ import {
   type AdminTokenPayload,
   type CustomerOrderTokenPayload,
   type CustomerPortalTokenPayload,
-} from './auth.js';
-import { PHOTOS_DIR } from './db.js';
-import { repository } from './repository.js';
+} from './auth';
+import { PHOTOS_DIR } from './db';
+import { repository } from './repository';
 
 interface AuthedPortalRequest extends Request {
   portal?: CustomerPortalTokenPayload;

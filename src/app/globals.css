@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-green: #009A3E;
-  --color-brand-green-dark: #007B32;
+  --color-brand-green: #087A3E;
+  --color-brand-green-dark: #066231;
   --color-brand-lime: #65C41D;
-  --color-brand-deep: #064E27;
-  --color-brand-orange: #FF6B00;
-  --color-brand-orange-dark: #D95A00;
+  --color-brand-deep: #183B2B;
+  --color-brand-orange: #FF861B;
+  --color-brand-orange-dark: #E06E08;
   --color-brand-red: #E5251A;
-  --color-brand-bg: #F4FAF2;
-  --font-sans: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
-  --font-bn: "Hind Siliguri", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand-bg: #F7FAF5;
+  --font-sans: var(--font-inter), var(--font-hind-siliguri), ui-sans-serif, system-ui, sans-serif;
+  --font-bn: var(--font-hind-siliguri), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #F4FAF2;
-    color: #064E27;
+    background-color: #F7FAF5;
+    color: #183B2B;
     scroll-behavior: smooth;
   }
 

@@ -12,8 +12,8 @@ import type {
   SavedMarketList,
   ServiceArea,
   ServicePackage,
-} from '../src/shared/types.js';
-import { DEFAULT_CATALOG_PRODUCTS } from './catalogSeed.js';
+} from '../src/shared/types';
+import { DEFAULT_CATALOG_PRODUCTS } from './catalogSeed';
 
 export interface StoredAdminUser {
   id: string;
@@ -54,7 +54,9 @@ export interface LocalStoreData {
 
 export type StorageMode = 'postgres' | 'local-file';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'bazarbondhu-data')
+  : path.resolve(process.cwd(), 'data');
 const STORE_FILE = path.join(DATA_DIR, 'bazarbondhu-store.json');
 export const RECEIPTS_DIR = path.join(DATA_DIR, 'uploads', 'receipts');
 export const PHOTOS_DIR = path.join(DATA_DIR, 'uploads', 'photos');

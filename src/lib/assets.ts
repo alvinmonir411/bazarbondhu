@@ -1,18 +1,24 @@
 import type { CatalogImageKey } from '../shared/types';
 
-// Exact paths returned by generate_image & user-attached logo asset
+// Static public asset paths served natively by Next.js 16 from /public
 export const ASSETS = {
   brandLogo: '/assets/aistudio/Fresh_Market_Handshake_Logo_e763f942.png',
-  heroBazar: '/src/assets/images/hero_dhaka_bazar_1796880353673.jpg',
-  freshVegetables: '/src/assets/images/service_fresh_vegetables_1796880355563.jpg',
-  fishMeat: '/src/assets/images/service_fish_meat_1796880381444.jpg',
-  eveningDelivery: '/src/assets/images/service_evening_delivery_1796880406840.jpg',
-  catalogVegetables: '/src/assets/images/catalog_vegetables_1796882184716.jpg',
-  catalogFruits: '/src/assets/images/catalog_fruits_1796882185721.jpg',
-  catalogFish: '/src/assets/images/catalog_fish_1796882228237.jpg',
-  catalogMeat: '/src/assets/images/catalog_meat_1796882190258.jpg',
-  catalogDairyEggs: '/src/assets/images/catalog_dairy_eggs_1796882185953.jpg',
-  catalogSpicesPantry: '/src/assets/images/catalog_spices_pantry_1796882235884.jpg',
+  heroBazar: '/assets/images/hero_dhaka_bazar_1796880353673.jpg',
+  heroShopper: '/assets/images/bazar_hero_shopper_1796895266639.jpg',
+  catVegetables: '/assets/images/bazar_cat_vegetables_1796894885354.jpg',
+  catFish: '/assets/images/bazar_cat_fish_1796895014352.jpg',
+  catMeat: '/assets/images/bazar_cat_meat_1796895154941.jpg',
+  catFruits: '/assets/images/bazar_cat_fruits_1796894884135.jpg',
+  preferenceHands: '/assets/images/bazar_preference_hands_1796895040010.jpg',
+  freshVegetables: '/assets/images/service_fresh_vegetables_1796880355563.jpg',
+  fishMeat: '/assets/images/service_fish_meat_1796880381444.jpg',
+  eveningDelivery: '/assets/images/service_evening_delivery_1796880406840.jpg',
+  catalogVegetables: '/assets/images/catalog_vegetables_1796882184716.jpg',
+  catalogFruits: '/assets/images/catalog_fruits_1796882185721.jpg',
+  catalogFish: '/assets/images/catalog_fish_1796882228237.jpg',
+  catalogMeat: '/assets/images/catalog_meat_1796882190258.jpg',
+  catalogDairyEggs: '/assets/images/catalog_dairy_eggs_1796882185953.jpg',
+  catalogSpicesPantry: '/assets/images/catalog_spices_pantry_1796882235884.jpg',
 } as const;
 
 export const CATALOG_IMAGES: Record<CatalogImageKey, string> = {
@@ -25,10 +31,14 @@ export const CATALOG_IMAGES: Record<CatalogImageKey, string> = {
 };
 
 export const WHATSAPP_NUMBER =
-  (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.replace(/[^\d]/g, '') ||
+  (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/[^\d]/g, '') ||
   '8801979915165';
 
 export const PUBLIC_PHONE_DISPLAY = '01979-915165';
+
+export const FACEBOOK_URL = (process.env.NEXT_PUBLIC_FACEBOOK_URL || '').trim();
+
+export const INSTAGRAM_URL = (process.env.NEXT_PUBLIC_INSTAGRAM_URL || '').trim();
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

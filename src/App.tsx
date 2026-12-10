@@ -1,17 +1,20 @@
+'use client';
+
 import { useCallback, useEffect, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { Footer } from './components/Footer';
 import { Navbar, type AppRoute } from './components/Navbar';
 import { apiRequest } from './lib/api';
-import { AboutPage } from './pages/AboutPage';
-import { CatalogPage } from './pages/CatalogPage';
-import { ContactPage } from './pages/ContactPage';
-import { CustomerDashboardPage } from './pages/CustomerDashboardPage';
-import { FaqPage } from './pages/FaqPage';
-import { HomePage } from './pages/HomePage';
-import { PlaceOrderPage } from './pages/PlaceOrderPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { TrackOrderPage } from './pages/TrackOrderPage';
-import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
+import { AboutPage } from './views/AboutPage';
+import { CatalogPage } from './views/CatalogPage';
+import { ContactPage } from './views/ContactPage';
+import { CustomerDashboardPage } from './views/CustomerDashboardPage';
+import { FaqPage } from './views/FaqPage';
+import { HomePage } from './views/HomePage';
+import { PlaceOrderPage } from './views/PlaceOrderPage';
+import { ServicesPage } from './views/ServicesPage';
+import { TrackOrderPage } from './views/TrackOrderPage';
+import { AdminDashboardPage } from './views/admin/AdminDashboardPage';
 import {
   QUALITY_PREFERENCES,
   mapOrderUnitToCatalogUnit,
@@ -39,13 +42,16 @@ const VALID_ROUTES: AppRoute[] = [
   '/admin',
 ];
 
-function resolveRoute(pathname: string): AppRoute {
-  const cleaned = pathname.replace(/\/+$/, '') || '/';
+function resolveRoute(pathname: string | null): AppRoute {
+  const cleaned = (pathname || '/').replace(/\/+$/, '') || '/';
   return (VALID_ROUTES.includes(cleaned as AppRoute) ? cleaned : '/') as AppRoute;
 }
 
 export default function App() {
-  const [route, setRoute] = useState<AppRoute>(() => resolveRoute(window.location.pathname));
+  const pathname = usePathname();
+  const router = useRouter();
+  const route = resolveRoute(pathname);
+
   const [servicePackages, setServicePackages] = useState<ServicePackage[]>([]);
   const [serviceAreas, setServiceAreas] = useState<ServiceArea[]>([]);
   const [loadingConfig, setLoadingConfig] = useState(true);
@@ -85,21 +91,28 @@ export default function App() {
     loadPublicConfig();
   }, [loadPublicConfig]);
 
-  useEffect(() => {
-    const onPopState = () => {
-      setRoute(resolveRoute(window.location.pathname));
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+  const navigate = useCallback(
+    (next: AppRoute) => {
+      if (pathname !== next) {
+        router.push(next);
+      }
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [pathname, router]
+  );
 
-  const navigate = useCallback((next: AppRoute) => {
-    if (window.location.pathname !== next) {
-      window.history.pushState({}, '', next);
+  const handleJumpToHowItWorks = useCallback(() => {
+    if (route !== '/') {
+      router.push('/');
+      setTimeout(() => {
+        document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    } else {
+      document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
     }
-    setRoute(next);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  }, [route, router]);
 
   const handleStartOrderWithService = useCallback(
     (svc: ServiceType) => {
@@ -242,11 +255,12 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4FAF2] text-[#064E27]">
+    <div className="min-h-screen flex flex-col bg-[#F7FAF5] text-[#183B2B]">
       <Navbar
         currentRoute={route}
         marketListCount={marketList.length}
         onNavigate={navigate}
+        onJumpToHowItWorks={handleJumpToHowItWorks}
       />
 
       <main className="flex-1">
@@ -348,7 +362,7 @@ export default function App() {
         {route === '/contact' && <ContactPage />}
       </main>
 
-      <Footer onNavigate={navigate} />
+      <Footer onNavigate={navigate} onJumpToHowItWorks={handleJumpToHowItWorks} />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import type { CatalogProduct } from '../src/shared/types.js';
+import type { CatalogProduct } from '../src/shared/types';
 
 const now = new Date().toISOString();
 

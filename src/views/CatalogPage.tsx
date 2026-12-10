@@ -54,6 +54,7 @@ interface CatalogPageProps {
 const LOCAL_SAVED_LISTS_KEY = 'bazarbondhu_saved_market_lists_v1';
 
 function readLocalSavedLists(): SavedMarketList[] {
+  if (typeof window === 'undefined') return [];
   try {
     const raw = window.localStorage.getItem(LOCAL_SAVED_LISTS_KEY);
     if (!raw) return [];
@@ -65,6 +66,7 @@ function readLocalSavedLists(): SavedMarketList[] {
 }
 
 function writeLocalSavedLists(lists: SavedMarketList[]) {
+  if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(LOCAL_SAVED_LISTS_KEY, JSON.stringify(lists));
   } catch {

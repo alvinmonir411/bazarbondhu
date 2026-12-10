@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import type { AdminRole } from '../src/shared/types.js';
+import type { AdminRole } from '../src/shared/types';
 
 const RUNTIME_SECRET =
   process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length >= 16

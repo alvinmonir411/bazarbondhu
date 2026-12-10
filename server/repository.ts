@@ -10,14 +10,14 @@ import type {
   SavedMarketList,
   ServiceArea,
   ServicePackage,
-} from '../src/shared/types.js';
+} from '../src/shared/types';
 import {
   getPgPool,
   readLocalStore,
   writeLocalStore,
   type StoredAdminUser,
   type StoredCustomerProfile,
-} from './db.js';
+} from './db';
 
 export function toPublicAdmin(user: StoredAdminUser): AdminUserPublic {
   return {

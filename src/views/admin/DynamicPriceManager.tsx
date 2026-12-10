@@ -198,7 +198,13 @@ export function DynamicPriceManager({ adminToken }: DynamicPriceManagerProps) {
     setError(null);
     setFeedback(null);
 
-    const updates = [];
+    const updates: {
+      id: string;
+      estimatedPrice: number;
+      minMarketPrice: number | undefined;
+      maxMarketPrice: number | undefined;
+      active: boolean;
+    }[] = [];
     for (const id of modifiedIds) {
       const d = drafts[id];
       const est = Number(d.estimatedPrice);

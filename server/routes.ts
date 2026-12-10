@@ -24,7 +24,7 @@ import {
   type MarketListItem,
   type Order,
   type OrderStatus,
-} from '../src/shared/types.js';
+} from '../src/shared/types';
 import {
   extractBearerToken,
   getEnvAdminEmail,
@@ -37,10 +37,10 @@ import {
   type AdminTokenPayload,
   type CustomerOrderTokenPayload,
   type CustomerPortalTokenPayload,
-} from './auth.js';
-import { PHOTOS_DIR, RECEIPTS_DIR, getStorageMode } from './db.js';
-import { registerPhaseFeaturesRoutes } from './phaseFeaturesRoutes.js';
-import { repository } from './repository.js';
+} from './auth';
+import { PHOTOS_DIR, RECEIPTS_DIR, getStorageMode } from './db';
+import { registerPhaseFeaturesRoutes } from './phaseFeaturesRoutes';
+import { repository } from './repository';
 
 interface AuthedAdminRequest extends Request {
   admin?: AdminTokenPayload;
